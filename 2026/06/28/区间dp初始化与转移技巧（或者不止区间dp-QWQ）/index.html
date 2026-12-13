@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>区间dp初始化与转移技巧（或者不止区间dp QWQ） | MikanQWQ</title><meta name="author" content="Mikan"><meta name="copyright" content="Mikan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="#转化区间端点L，R为只记录左区间L和区间长度R例子：跳跳跳首先这道题给出限制：每个点只能跳一次且只能左右跳最近的，然后不难发现最后跳出来的即位一个连续区间，那么我们就可以直接用区间dp去维护每一个区间的最优值。先思考初始化首先区间长度为1的点点最优值我们是知道的就是对应的$a[i]$。然后转移直接根据区间的左右去取即可即:$dp[l][r] &#x3D; max(dp[l][r], dp[l +">
+<meta property="og:type" content="article">
+<meta property="og:title" content="区间dp初始化与转移技巧（或者不止区间dp QWQ）">
+<meta property="og:url" content="https://mikian-qwq.github.io/2026/06/28/%E5%8C%BA%E9%97%B4dp%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%BD%AC%E7%A7%BB%E6%8A%80%E5%B7%A7%EF%BC%88%E6%88%96%E8%80%85%E4%B8%8D%E6%AD%A2%E5%8C%BA%E9%97%B4dp-QWQ%EF%BC%89/index.html">
+<meta property="og:site_name" content="MikanQWQ">
+<meta property="og:description" content="#转化区间端点L，R为只记录左区间L和区间长度R例子：跳跳跳首先这道题给出限制：每个点只能跳一次且只能左右跳最近的，然后不难发现最后跳出来的即位一个连续区间，那么我们就可以直接用区间dp去维护每一个区间的最优值。先思考初始化首先区间长度为1的点点最优值我们是知道的就是对应的$a[i]$。然后转移直接根据区间的左右去取即可即:$dp[l][r] &#x3D; max(dp[l][r], dp[l +">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mikian-qwq.github.io/img/140482477_p1_master1200.jpg">
+<meta property="article:published_time" content="2026-06-28T07:32:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T09:07:57.793Z">
+<meta property="article:author" content="Mikan">
+<meta property="article:tag" content="DP">
+<meta property="article:tag" content="区间DP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mikian-qwq.github.io/img/140482477_p1_master1200.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "区间dp初始化与转移技巧（或者不止区间dp QWQ）",
+  "url": "https://mikian-qwq.github.io/2026/06/28/%E5%8C%BA%E9%97%B4dp%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%BD%AC%E7%A7%BB%E6%8A%80%E5%B7%A7%EF%BC%88%E6%88%96%E8%80%85%E4%B8%8D%E6%AD%A2%E5%8C%BA%E9%97%B4dp-QWQ%EF%BC%89/",
+  "image": "https://mikian-qwq.github.io/img/140482477_p1_master1200.jpg",
+  "datePublished": "2026-06-28T07:32:00.000Z",
+  "dateModified": "2026-12-13T09:07:57.793Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Mikan",
+      "url": "https://Mikian-QWQ.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/avatar1.jpg"><link rel="canonical" href="https://mikian-qwq.github.io/2026/06/28/%E5%8C%BA%E9%97%B4dp%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%BD%AC%E7%A7%BB%E6%8A%80%E5%B7%A7%EF%BC%88%E6%88%96%E8%80%85%E4%B8%8D%E6%AD%A2%E5%8C%BA%E9%97%B4dp-QWQ%EF%BC%89/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '区间dp初始化与转移技巧（或者不止区间dp QWQ）',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/153193040_p0_master1200.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar1.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">66</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">58</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/140482477_p1_master1200.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">MikanQWQ</span></a><a class="nav-page-title" href="/"><span class="site-name">区间dp初始化与转移技巧（或者不止区间dp QWQ）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">区间dp初始化与转移技巧（或者不止区间dp QWQ）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-06-28T07:32:00.000Z" title="发表于 2026-06-28 15:32:00">2026-06-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-13T09:07:57.793Z" title="更新于 2026-12-13 17:07:57">2026-12-13</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/">算法笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>#转化区间端点L，R为只记录左区间L和区间长度R<br>例子：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/practice/53ecd7f5fb3942a58a0d769e5433029c?channelPut=tracker2">跳跳跳</a><br>首先这道题给出限制：每个点只能跳一次且只能左右跳最近的，然后不难发现最后跳出来的即位一个连续区间，那么我们就可以直接用区间dp去维护每一个区间的最优值。<br>先思考初始化首先区间长度为1的点点最优值我们是知道的就是对应的$a[i]$。<br>然后转移直接根据区间的左右去取即可即:<br>$dp[l][r] &#x3D; max(dp[l][r], dp[l + 1][r] + a[l], dp[l][r - 1] + a[r])$</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"><span class="keyword">using</span> pll = pair&lt;ll, ll&gt;;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    ll n, res&#123;&#125;;cin &gt;&gt; n;</span><br><span class="line">    vector&lt;vector&lt;ll&gt;&gt;<span class="built_in">dp</span>((n + <span class="number">1</span>) &lt;&lt; <span class="number">1</span>, <span class="built_in">vector</span>&lt;ll&gt;((n + <span class="number">1</span>) &lt;&lt; <span class="number">1</span>,<span class="number">0LL</span>));</span><br><span class="line">    vector&lt;ll&gt;<span class="built_in">a</span>((n + <span class="number">1</span>) &lt;&lt; <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i =<span class="number">0</span> ;i &lt; n ;i ++ )</span><br><span class="line">    &#123;</span><br><span class="line">        cin &gt;&gt; a[i];</span><br><span class="line">        dp[i + n][i + n] = dp[i][i] = a[i + n] = a[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> len = <span class="number">2</span>; len &lt;= n ; len ++ )</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span> ;i &lt;= (n &lt;&lt; <span class="number">1</span>) - len + <span class="number">1</span> ;i ++ )<span class="comment">//所有区间左端点</span></span><br><span class="line">        &#123;</span><br><span class="line">            <span class="type">int</span> j = i + len - <span class="number">1</span>;</span><br><span class="line">            dp[i][j] = <span class="built_in">max</span>(&#123;dp[i][j], dp[i][j - <span class="number">1</span>] + a[j] * len, dp[i + <span class="number">1</span>][j] + a[i] * len&#125;);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span> ;i &lt;= n; i ++ ) res = <span class="built_in">max</span>(res, dp[i][i + n - <span class="number">1</span>]);</span><br><span class="line">    cout &lt;&lt; res &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    cin.<span class="built_in">tie</span>(<span class="number">0</span>)-&gt;ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">    <span class="type">int</span> _ = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span>( _ -- ) <span class="built_in">solve</span>();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>然后我们再思考一步空间优化<br>对于这里的区间我们发现其实对于长度和左端点已知的区间，那么从长度少1的区间更新过来其实不用一定要记下L和R，我们可以定义$dp[i]$为以i为左端点长度为上一次更新的区间的最优值（更有迭代味道了QWQ），然后最终就可以优化为<br>（emmmm貌似是一种区间dp的优化技巧不同于滚动数组，这里是区间dp专用的好像QWQ，虽然本质还是滚动数组）</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"><span class="keyword">using</span> pll = pair&lt;ll, ll&gt;;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    ll n, res&#123;&#125;;cin &gt;&gt; n;</span><br><span class="line">    vector&lt;ll&gt;<span class="built_in">dp</span>((n + <span class="number">1</span>) &lt;&lt; <span class="number">1</span>);</span><br><span class="line">    vector&lt;ll&gt;<span class="built_in">a</span>((n + <span class="number">1</span>) &lt;&lt; <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i =<span class="number">0</span> ;i &lt; n ;i ++ )</span><br><span class="line">    &#123;</span><br><span class="line">        cin &gt;&gt; a[i];</span><br><span class="line">        dp[i + n] = dp[i] = a[i + n] = a[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> len = <span class="number">2</span>; len &lt;= n ; len ++ )</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span> ;i &lt;= (n &lt;&lt; <span class="number">1</span>) - len + <span class="number">1</span> ;i ++ )<span class="comment">//所有区间左端点</span></span><br><span class="line">        &#123;</span><br><span class="line">            <span class="type">int</span> j = i + len - <span class="number">1</span>;</span><br><span class="line">            <span class="comment">// dp[i][j] = max(&#123;dp[i][j], dp[i][j - 1] + a[j] * len, dp[i + 1][j] + a[i] * len&#125;);</span></span><br><span class="line">            dp[i] = <span class="built_in">max</span>(dp[i] + a[i + len - <span class="number">1</span>] * len, dp[i + <span class="number">1</span>] + a[i] * len);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span> ;i &lt;= n; i ++ ) res = <span class="built_in">max</span>(res, dp[i]);</span><br><span class="line">    cout &lt;&lt; res &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    cin.<span class="built_in">tie</span>(<span class="number">0</span>)-&gt;ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">    <span class="type">int</span> _ = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span>( _ -- ) <span class="built_in">solve</span>();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>#区间转化为后缀区间无交集并集<br>说人话把求区间转化为求后缀区间，因为后缀区间方便转移<br>例子：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/practice/f0ac14281dcd46c9b60987383d48a265?channelPut=tracker2">括号匹配问题</a><br>题目思路：区间dp<br><strong>重点思想</strong> ：一个序列的所有区间即为这个序列的所有后缀区间的并集（且每个后缀区间之间没有交集）<br>一般来说后缀（前缀）区间的继承要比单纯区间好搞一些<br>这里显然是后缀方便转移，那么我们定义$dp[i]$为以i为后缀的子区间的权值和<br>我们首先用一个栈来维护上一个最近的为被匹配的左括号的位置<br>假设$dp[i - 1]$已被处理<br>那么如果$s[i]$是左括号，$dp[i] &#x3D; dp[i - 1]$,并且直接入栈$i$<br>如果$s[i]$是右括号，在栈为空的时候无匹配发生仍然是$dp[i] &#x3D; dp[i - 1]$，如果有匹配发生那么他会影响的即为左端点为：从右往左看第一个左括号的位置，到1的所有后缀序列，他们的长度+1。<br>即：$dp[i] &#x3D; dp[i - 1] + stk.top()$<br>最后求出每一个位置的$dp[i]$然后求和就是答案的一半（因为我们定义长度为一对括号，但是题目要求的是括号数量所以直接乘2）</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+int main() {
+    cin.tie(0)-&gt;ios::sync_with_stdio(false);
+    string s;cin &gt;&gt;s;
+    ll n = s.size();
+    s = &#39;&amp;&#39; + s;
+    vector&lt;ll&gt;dp(s.size() + 10 , 0);
+    vector&lt;ll&gt;stk;
+    //想到所有区间可以拆成所有后缀区间的无交集并集
+    //dp[i]定义为以所有以i结尾的后缀区间的权值和
+    for(int i = 1 ;i &lt;= n ; i ++ )
+    {
+        if(s[i] == &#39;(&#39;)
+        {
+            stk.emplace_back(i);
+        }
+        else if(stk.size())//有可以匹配的
+        {
+            
+            dp[i] += stk.back();
+            stk.pop_back();
+        }
+        dp[i] += dp[i - 1];
+    }
+    ll res = 0;
+    for(int i =1 ;i &lt;= n ; i++ ) res += dp[i];
+    cout &lt;&lt; res*2 &lt;&lt; &#39;\n&#39;;//注意最后统计出来的只是合法扩号对数
+}
+</code></pre>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://Mikian-QWQ.github.io">Mikan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://mikian-qwq.github.io/2026/06/28/%E5%8C%BA%E9%97%B4dp%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%BD%AC%E7%A7%BB%E6%8A%80%E5%B7%A7%EF%BC%88%E6%88%96%E8%80%85%E4%B8%8D%E6%AD%A2%E5%8C%BA%E9%97%B4dp-QWQ%EF%BC%89/">https://mikian-qwq.github.io/2026/06/28/%E5%8C%BA%E9%97%B4dp%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E8%BD%AC%E7%A7%BB%E6%8A%80%E5%B7%A7%EF%BC%88%E6%88%96%E8%80%85%E4%B8%8D%E6%AD%A2%E5%8C%BA%E9%97%B4dp-QWQ%EF%BC%89/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://Mikian-QWQ.github.io" target="_blank">MikanQWQ</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/DP/">DP</a><a class="post-meta__tags" href="/tags/%E5%8C%BA%E9%97%B4DP/">区间DP</a></div><div class="post-share"><div class="social-share" data-image="/img/140482477_p1_master1200.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/06/29/Java%E5%A4%A7%E5%AD%A6%E4%B9%A0QWQ/" title="Java大学习QWQ"><img class="cover" src="/img/42947917_p0_master1200.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Java大学习QWQ</div></div><div class="info-2"><div class="info-item-1">#try语句最普通的 123456789try&#123;    // A区：尝试执行的代码&#125; catch (Exception e) &#123;    // B区：如果A区出错了，进来处理&#125; finally &#123;    // C区：不管A区发...</div></div></div></a><a class="pagination-related" href="/2026/06/27/ABC-round-464/" title="ABC round 464"><img class="cover" src="/img/48889436_p0_master1200.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">ABC round 464</div></div><div class="info-2"><div class="info-item-1">#A - Decisive Battle题目思路：统计一下其中E的数量即可(另一个数量就是减一减) 12345678910111213141516171819202122232425#include &lt;bits/stdc++.h&gt;using namespace ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/03/16/DP%E4%B9%8B%E6%9C%80%E9%95%BF%E7%B3%BB%E5%88%97/" title="DP之最长系列"><img class="cover" src="/img/140902463_p1_master1200.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-16</div><div class="info-item-2">DP之最长系列</div></div><div class="info-2"><div class="info-item-1">12345678910111213141516171819202122232425262728293031323334353637import java.util.Scanner;import static java.lang.Integer.max;class Main ...</div></div></div></a><a class="pagination-related" href="/2026/04/15/LIS%E7%9A%84%E4%B8%8D%E5%90%8C%E6%B1%82%E6%B3%95/" title="LIS的不同求法"><img class="cover" src="/img/39759178_p0_master1200.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-15</div><div class="info-item-2">LIS的不同求法</div></div><div class="info-2"><div class="info-item-1">暴力dp求解复杂度 - O($n^2$)暴力遍历前面每一个如果比他小就有可能转移我们就试一下以下是代码 1234567891011121314151617181920212223#include &lt;bits/stdc++.h&gt;using namespace st...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar1.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Mikan</div><div class="author-info-description">一只普通大学生的blog</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">66</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">58</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Mikian-QWQ"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Mikian-QWQ" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:2254034781@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://codeforces.com/profile/Mikian" target="_blank" title="Codeforces"><i class="fas fa-code" style="color: #1f8acb;"></i></a><a class="social-icon" href="https://atcoder.jp/users/Mikian" target="_blank" title="AtCoder"><i class="fas fa-terminal" style="color: #222222;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎你来到这里，老大QWQ</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/13/TEST-%E7%AC%AC%E4%B8%80%E7%AF%87blogsQWQ/" title="TEST 第一篇blogsQWQ"><img src="/img/140902463_p1_master1200.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="TEST 第一篇blogsQWQ"/></a><div class="content"><a class="title" href="/2026/12/13/TEST-%E7%AC%AC%E4%B8%80%E7%AF%87blogsQWQ/" title="TEST 第一篇blogsQWQ">TEST 第一篇blogsQWQ</a><time datetime="2026-12-13T08:19:00.000Z" title="发表于 2026-12-13 16:19:00">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/13/hello-world/" title="Hello World"><img src="/img/44873217_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello World"/></a><div class="content"><a class="title" href="/2026/12/13/hello-world/" title="Hello World">Hello World</a><time datetime="2026-12-13T07:13:13.594Z" title="发表于 2026-12-13 15:13:13">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/06/%E5%9F%BA%E7%B1%B3%E9%A2%98%E5%8D%95%E6%89%93%E5%8D%A1ing/" title="基米题单打卡ing"><img src="/img/131135880_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基米题单打卡ing"/></a><div class="content"><a class="title" href="/2026/12/06/%E5%9F%BA%E7%B1%B3%E9%A2%98%E5%8D%95%E6%89%93%E5%8D%A1ing/" title="基米题单打卡ing">基米题单打卡ing</a><time datetime="2026-12-06T05:59:00.000Z" title="发表于 2026-12-06 13:59:00">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/03/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-11-3-%E8%87%B3%E4%BB%8A/" title="刷题记录单2026.11.3~至今"><img src="/img/43120917_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="刷题记录单2026.11.3~至今"/></a><div class="content"><a class="title" href="/2026/11/03/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-11-3-%E8%87%B3%E4%BB%8A/" title="刷题记录单2026.11.3~至今">刷题记录单2026.11.3~至今</a><time datetime="2026-11-03T15:12:00.000Z" title="发表于 2026-11-03 23:12:00">2026-11-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/04/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-9-29-2026-11-2/" title="刷题记录单2026.9.29~2026.11.2"><img src="/img/141050669_p1_master1200.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="刷题记录单2026.9.29~2026.11.2"/></a><div class="content"><a class="title" href="/2026/10/04/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-9-29-2026-11-2/" title="刷题记录单2026.9.29~2026.11.2">刷题记录单2026.9.29~2026.11.2</a><time datetime="2026-10-04T07:47:00.000Z" title="发表于 2026-10-04 15:47:00">2026-10-04</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/140482477_p1_master1200.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Mikan</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  if (window.pjax) loadMathjax()
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+  else loadMathjax()
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

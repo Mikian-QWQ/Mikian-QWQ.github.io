@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>ABC round 449 | MikanQWQ</title><meta name="author" content="Mikan"><meta name="copyright" content="Mikan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F5FAFF"><meta name="description" content="A - π题目大意：算个圆的面积代码如下 12345678910111213#include &lt;bits&#x2F;stdc++.h&gt;using namespace std;double pi &#x3D; acos(-1);int main()&#123;	ios::sync_with_stdio(false);	cin.tie(0);	double d;cin &gt;&gt; d;	cout &amp;lt">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ABC round 449">
+<meta property="og:url" content="https://mikian-qwq.github.io/2026/03/16/ABC-round-449/index.html">
+<meta property="og:site_name" content="MikanQWQ">
+<meta property="og:description" content="A - π题目大意：算个圆的面积代码如下 12345678910111213#include &lt;bits&#x2F;stdc++.h&gt;using namespace std;double pi &#x3D; acos(-1);int main()&#123;	ios::sync_with_stdio(false);	cin.tie(0);	double d;cin &gt;&gt; d;	cout &amp;lt">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mikian-qwq.github.io/img/114672736_p0.jpg">
+<meta property="article:published_time" content="2026-03-16T13:15:00.000Z">
+<meta property="article:modified_time" content="2026-03-22T14:55:00.000Z">
+<meta property="article:author" content="Mikan">
+<meta property="article:tag" content="ABC">
+<meta property="article:tag" content="AtCoder">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mikian-qwq.github.io/img/114672736_p0.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ABC round 449",
+  "url": "https://mikian-qwq.github.io/2026/03/16/ABC-round-449/",
+  "image": "https://mikian-qwq.github.io/img/114672736_p0.jpg",
+  "datePublished": "2026-03-16T13:15:00.000Z",
+  "dateModified": "2026-03-22T14:55:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Mikan",
+      "url": "https://Mikian-QWQ.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://mikian-qwq.github.io/2026/03/16/ABC-round-449/index.html"><link rel="preconnect" href="//unpkg.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://unpkg.com/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#182937')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#F5FAFF')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":350,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://unpkg.com/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'ABC round 449',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="https://unpkg.com/@fontsource/jetbrains-mono@5.0.19/400.css"><link rel="stylesheet" href="https://unpkg.com/@fontsource/jetbrains-mono@5.0.19/600.css"><link rel="stylesheet" href="/css/base.css"><link id="mk-skin-css" rel="stylesheet" href="/css/skins/sky.css"><script src="/js/skin-boot.js"></script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/avatar.jpg'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">64</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">58</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/114672736_p0.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">MikanQWQ</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">ABC round 449</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-03-16T13:15:00.000Z" title="发表于 2026-03-16 21:15:00">2026-03-16</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-03-22T14:55:00.000Z" title="更新于 2026-03-22 22:55:00">2026-03-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B/">算法竞赛</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B/AtCoder/">AtCoder</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2166</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="A-π"><a href="#A-π" class="headerlink" title="A - π"></a>A - π</h1><p>题目大意：算个圆的面积<br>代码如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">double</span> pi = <span class="built_in">acos</span>(<span class="number">-1</span>);</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">	cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">	<span class="type">double</span> d;cin &gt;&gt; d;</span><br><span class="line">	cout &lt;&lt; fixed &lt;&lt; <span class="built_in">setprecision</span>(<span class="number">15</span>) &lt;&lt; d * d * pi / <span class="number">4</span> &lt;&lt; endl;</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>; </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1 id="B-Deconstruct-Chocolate"><a href="#B-Deconstruct-Chocolate" class="headerlink" title="B - Deconstruct Chocolate"></a>B - Deconstruct Chocolate</h1><p>题目大意：给出一个矩形巧克力，咬q次，每次从上面咬掉 R行或者下面要掉C列，每次咬掉了多少<br>代码如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">double</span> pi = <span class="built_in">acos</span>(<span class="number">-1</span>);</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> h, w, q;cin &gt;&gt; h &gt;&gt; w &gt;&gt; q;</span><br><span class="line">	<span class="keyword">while</span>(q -- )</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> op;cin &gt;&gt; op;</span><br><span class="line">		<span class="keyword">if</span>(op == <span class="number">1</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			cin &gt;&gt; op;</span><br><span class="line">			cout &lt;&lt; op * w &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">			h -= op;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span></span><br><span class="line">		&#123;</span><br><span class="line">			cin &gt;&gt; op;</span><br><span class="line">			cout &lt;&lt; h * op &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">			w -= op;</span><br><span class="line">		&#125;	</span><br><span class="line">	&#125; </span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">	cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">	<span class="built_in">solve</span>();</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>; </span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// rectangular</span></span><br></pre></td></tr></table></figure>
+<h1 id="C-Comfortable-Distance"><a href="#C-Comfortable-Distance" class="headerlink" title="C - Comfortable Distance"></a>C - Comfortable Distance</h1><p>题目大意：给出一个小写字母组成字符串，算出其中满足 字母对(i,j)对于给定的L, R满足以下条件的个数</p>
+<ul>
+<li>$1≤i≤j≤N,1≤i≤j≤N$</li>
+<li>$Si&#x3D;Sj,Si​&#x3D;Sj$​</li>
+<li>$L≤j−i≤R,L≤j−i≤R$<br>题目思路：直接暴力的话是$n^2$级别的会被t，那么想一下优化，想到这里给定是一个小写字母组成的字符串，那么我们可以记录一下每种字符串出现的位置，之后在通过二分查询来查找符合条件的数对时间复杂度就降到了O（n * logn），满足条件（灵感来自从codeforce 1117F - Crisp String QWQ,这里计算脆性字符串的时候为了在计算非法字符对的时候快速的进行字符匹配（遍历二者c ，d的所有位置找到最近的那个））<br>代码如下</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"><span class="type">double</span> pi = <span class="built_in">acos</span>(<span class="number">-1</span>);</span><br><span class="line"><span class="type">int</span> n, L, R;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find1</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp;a, <span class="type">int</span> x)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> l = <span class="number">0</span>, r = a.<span class="built_in">size</span>() - <span class="number">1</span>;</span><br><span class="line">	<span class="keyword">while</span>(l &lt; r)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> mid = (l  + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">		<span class="keyword">if</span>(a[mid] - x &gt;= L) r = mid;</span><br><span class="line">		<span class="keyword">else</span> l = mid + <span class="number">1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">if</span>(!(a[l] - x &gt;= L)) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">	<span class="keyword">return</span> l;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find2</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp;a, <span class="type">int</span> x)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> l = <span class="number">0</span>, r = a.<span class="built_in">size</span>() - <span class="number">1</span>;</span><br><span class="line">	<span class="keyword">while</span>(l &lt; r)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> mid = (l  + r  + <span class="number">1</span>) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">		<span class="keyword">if</span>(a[mid] - x &lt;= R) l = mid;</span><br><span class="line">		<span class="keyword">else</span> r = mid - <span class="number">1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">if</span>(!(a[l] - x &lt;= R)) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">	<span class="keyword">return</span> l;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	cin &gt;&gt; n &gt;&gt; L &gt;&gt; R;</span><br><span class="line">	string s;cin &gt;&gt; s;</span><br><span class="line">	vector&lt;vector&lt;<span class="type">int</span>&gt;&gt;<span class="built_in">letter</span>(<span class="number">27</span>);</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; s.<span class="built_in">size</span>(); i ++)</span><br><span class="line">		letter[s[i] - <span class="string">&#x27;a&#x27;</span>].<span class="built_in">push_back</span>(i);</span><br><span class="line">	ll res = <span class="number">0</span>;</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; <span class="number">26</span> ;i ++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">if</span>(letter[i].<span class="built_in">empty</span>())<span class="keyword">continue</span>;</span><br><span class="line">		<span class="keyword">for</span>(<span class="type">int</span> j = <span class="number">0</span> ;j &lt; letter[i].<span class="built_in">size</span>() ; j ++)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="type">int</span> lc1 = <span class="built_in">find1</span>(letter[i], letter[i][j]), lc2 = <span class="built_in">find2</span>(letter[i], letter[i][j]);</span><br><span class="line">			<span class="keyword">if</span>(lc1 == <span class="number">-1</span> || lc2 == <span class="number">-1</span>) <span class="keyword">continue</span>;</span><br><span class="line">			res += lc2 - lc1 + <span class="number">1</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	cout &lt;&lt; res &lt;&lt; <span class="string">&#x27;\n&#x27;</span>; </span><br><span class="line">	</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">	cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">	<span class="built_in">solve</span>();</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>; </span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// rectangular</span></span><br></pre></td></tr></table></figure>
+<h1 id="D-Make-Target-2"><a href="#D-Make-Target-2" class="headerlink" title="D - Make Target 2"></a>D - Make Target 2</h1><p>题目大意:定义一个二维坐标(x,  y)如果 max(|x| ，|y|)是奇那这个点是黑色的，如果是偶则是白色的，现在给出L , R ,D, U计算对于(x, y)有满足并且是黑色的点的个数</p>
+<ul>
+<li>$L &lt;&#x3D; x &lt;&#x3D; R$</li>
+<li>$D &lt;&#x3D; y &lt;&#x3D; U$<br>题目思路:绝对值讨论 + 最大值讨论（讨论的本质目的是让题目变得简单），讨论当|x| &gt;&#x3D; |y|时那么max(|x| ，|y|) &#x3D; |x| ，那么此时就是求出满足的时候的y的数量</li>
+<li>|x|是奇数</li>
+<li>|x| &gt;&#x3D; |y|</li>
+<li>$D &lt;&#x3D; y &lt;&#x3D; U$<br>此时想到对于|y| &lt;&#x3D; |x|可以展开为 -|x|&lt;&#x3D;y &lt;&#x3D; |x|,那么最后可得到范围 max(-|x|, D) &lt;&#x3D; y &lt;&#x3D; min(|x|, U),然后直接减一减就是这个范围内的答案（注意可能为负数，如果是负数直接取0），然后|x| &lt; |y|也同理算出x的范围然后求解x的量，最后两个相加就是答案<br>代码如下</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span> </span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std; </span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>; </span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> l, r, d, u; </span><br><span class="line">	cin &gt;&gt; l &gt;&gt; r &gt;&gt; d &gt;&gt; u; </span><br><span class="line">	ll res = <span class="number">0</span>; </span><br><span class="line"></span><br><span class="line">	<span class="comment">// |x| &gt; |y| </span></span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> x = l; x &lt;= r ;x ++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">abs</span>(x) % <span class="number">2</span> == <span class="number">0</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="comment">//求出在此时 y（满足 d &lt;= y &lt;= u &amp;&amp; |x| &gt; |y|）的数量 </span></span><br><span class="line">			<span class="comment">//-∣x∣&lt;y&lt;∣x∣ </span></span><br><span class="line">			<span class="type">int</span> D = <span class="built_in">max</span>(d, -<span class="built_in">abs</span>(x) + <span class="number">1</span>);</span><br><span class="line">			<span class="type">int</span> U = <span class="built_in">min</span>(u, <span class="built_in">abs</span>(x) - <span class="number">1</span>);</span><br><span class="line">			res +=<span class="built_in">max</span>(<span class="number">0</span>, U - D + <span class="number">1</span>); </span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="comment">// |x| &lt;= |y|</span></span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> y = d; y &lt;= u ; y ++ )</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">if</span>(<span class="built_in">abs</span>(y) % <span class="number">2</span> == <span class="number">0</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="type">int</span> L = <span class="built_in">max</span>(l, -<span class="built_in">abs</span>(y));</span><br><span class="line">			<span class="type">int</span> R = <span class="built_in">min</span>(r, <span class="built_in">abs</span>(y));</span><br><span class="line">			res += <span class="built_in">max</span>(<span class="number">0</span>, R - L + <span class="number">1</span>);</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	cout &lt;&lt; res &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">	 </span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123; </span><br><span class="line">	ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">	cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">	<span class="built_in">solve</span>();</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h1 id="E-A-v"><a href="#E-A-v" class="headerlink" title="E - A +&#x3D; v"></a>E - A +&#x3D; v</h1><p>题目大意:给定一个长度为n的序列其中所有数字在1~m之间，给出一种操作方式一次操作如下<br>-在序列的末端添加一个在当前序列中出现频率最小的数字，如果右相同频率的则选最小的那个<br>我们给这个序列进行$10^{100}$次操作，再给出q个询问在每个讯问中给当前序列经过这么多次操作后第x个数是什么<br>题目思路: 既然他要求操作是把出现频率最小的数字扔到后面去如果相同就扔最小的那个，那么我们就按照这个思路来排个序，排除P数组和V数组分别代表频率排序后的序列和各个数字的出现频率，之后对于题目的操作我们可以看成以下操作</p>
+<ul>
+<li>对于数组末端追加$v_i - v_{i - 1}$次$p_1, p_2, \dots, p_{i-1}$这样的序列即可，然后可以观察到之后我们原本阶梯形状的（二维y轴是频率x轴是数）会被填平一层。<br>之后我们重复这个过程就会发现在至多m - 1次追加之后就是不断重复了<br>然后就是我们可以根据第k次追加后数组的长度来找出我们的x是在第几次追加被加入的。<br>而由于追加原则我们发现追加的长度是递增的可以二分。<br>我们可以找出第一个满足$pr[k] \ge x$的那一组而我们x所处的追加组k就是该组的上一组即为$k - 1$，然后通过$(x - pr[k-1]) \bmod k$就是我们x在第k次追加的序列中的位置，然而由于我们在填平追加后（我们的二维图）在同等频率下是按照数字大小去追加的所以我们还要想办法去找出我们当前序列第k小的数字是什么，而这个可以用BIT（树状数组）解决<br>追加操作解释图：<br><img src="https://img2024.cnblogs.com/blog/3777463/202603/3777463-20260322225350853-1393441756.png" alt="QWQ" loading='lazy'><br>以下是题解代码</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> all(a) a.begin(),a.end()</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> pii pair&lt;int,int&gt;</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> INF 1e18 + 2026</span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">qu</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="type">int</span> k, pos, q;</span><br><span class="line">	<span class="type">bool</span> <span class="keyword">operator</span> &lt; (<span class="type">const</span> qu&amp;qwq)<span class="type">const</span></span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">if</span>(k != qwq.k) <span class="keyword">return</span> k &lt; qwq.k;</span><br><span class="line">		<span class="keyword">if</span>(pos != qwq.pos) <span class="keyword">return</span> pos &lt; qwq.pos;</span><br><span class="line">		<span class="keyword">return</span> q &lt; qwq.q;</span><br><span class="line">	&#125;<span class="comment">//排序使得query求解从k低的到高的相同再看pos，满足贪心条件 </span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">BIT</span> </span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    vector&lt;<span class="type">int</span>&gt; tree;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="built_in">BIT</span>(<span class="type">int</span> n) : <span class="built_in">n</span>(n), <span class="built_in">tree</span>(n + <span class="number">1</span>, <span class="number">0</span>) &#123;&#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">lowbit</span><span class="params">(<span class="type">int</span> x)</span> </span>&#123;<span class="keyword">return</span> x &amp; -x;&#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">query</span><span class="params">(<span class="type">int</span> n)</span></span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">    	<span class="type">int</span> res= <span class="number">0</span>;</span><br><span class="line">	    <span class="keyword">for</span>(<span class="type">int</span> i = n ;i &gt; <span class="number">0</span> ; i -= <span class="built_in">lowbit</span>(i)) res += tree[i]; </span><br><span class="line">	    <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">modify</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> k)</span></span></span><br><span class="line"><span class="function">	</span>&#123;</span><br><span class="line">		x ++;</span><br><span class="line">		<span class="keyword">for</span>(<span class="type">int</span> i = x ;i &lt;= n ; i += <span class="built_in">lowbit</span>(i)) tree[i] += k;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">kth</span><span class="params">(<span class="type">int</span> k)</span></span></span><br><span class="line"><span class="function">	</span>&#123;</span><br><span class="line">		<span class="type">int</span> m = n;</span><br><span class="line">		<span class="type">int</span> M = <span class="number">1</span>;</span><br><span class="line">		<span class="keyword">while</span>(M &lt; m) M &lt;&lt;= <span class="number">1</span>;</span><br><span class="line">		M &gt;&gt;=<span class="number">1</span>;</span><br><span class="line">		<span class="type">int</span> pos = <span class="number">0</span>, cnt = <span class="number">0</span>;<span class="comment">//一个表示当累加的区间位置，一个表示前面有cnt个数字 </span></span><br><span class="line">		<span class="keyword">for</span>(<span class="type">int</span> i = M ;i &gt; <span class="number">0</span> ;i &gt;&gt;= <span class="number">1</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="keyword">if</span>(pos + i &lt;= m &amp;&amp; cnt + tree[i + pos] &lt; k)</span><br><span class="line">			&#123;</span><br><span class="line">				cnt += tree[i + pos];</span><br><span class="line">				pos += i;</span><br><span class="line">			&#125; </span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">return</span> pos + <span class="number">1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">//他其实更像是一种前缀和数组，用前缀和来保证二分的单调性</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;<span class="comment">//以下均为based-0方便排序 </span></span><br><span class="line">	<span class="type">int</span> n,m;cin &gt;&gt; n &gt;&gt; m;</span><br><span class="line">	vector&lt;<span class="type">int</span>&gt;<span class="built_in">a</span>(n),<span class="built_in">cnt</span>(m,<span class="number">0</span>);</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; n ; i ++)</span><br><span class="line">	&#123;</span><br><span class="line">		cin &gt;&gt; a[i];</span><br><span class="line">		cnt[--a[i]] ++; </span><br><span class="line">	&#125;</span><br><span class="line">	vector&lt;pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt;&gt;<span class="built_in">b</span>(m);</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; m ;i ++) b[i] = &#123;cnt[i], i&#125;;</span><br><span class="line">	<span class="built_in">sort</span>(<span class="built_in">all</span>(b));</span><br><span class="line">	vector&lt;ll&gt;<span class="built_in">pr</span>(m + <span class="number">1</span>);</span><br><span class="line">	pr[<span class="number">0</span>] = n;<span class="comment">//0次追加就是n</span></span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span> ; i &lt; m ; i ++) pr[i] = pr[i - <span class="number">1</span>] + (ll)i*(b[i].first - b[i - <span class="number">1</span>].first);<span class="comment">//至多吃m - 1次追加</span></span><br><span class="line">	pr[m] = INF;</span><br><span class="line">	<span class="type">int</span> q;cin &gt;&gt; q;</span><br><span class="line">	vector&lt;qu&gt;query;</span><br><span class="line">	vector&lt;<span class="type">int</span>&gt;<span class="built_in">res</span>(q);</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; q ;i ++)</span><br><span class="line">	&#123;</span><br><span class="line">		ll x;cin &gt;&gt; x;</span><br><span class="line">		<span class="keyword">if</span>(x &lt;= n)</span><br><span class="line">		&#123;</span><br><span class="line">			res[i] = a[x - <span class="number">1</span>];</span><br><span class="line">			<span class="keyword">continue</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="type">int</span> l = <span class="number">0</span>, r = m;</span><br><span class="line">		<span class="keyword">while</span>(l &lt; r)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="type">int</span> mid = l + r &gt;&gt; <span class="number">1</span>;</span><br><span class="line">			<span class="keyword">if</span>(pr[mid] &gt;= x) r = mid;</span><br><span class="line">			<span class="keyword">else</span> l = mid + <span class="number">1</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		x -= pr[l - <span class="number">1</span>] + <span class="number">1</span>;</span><br><span class="line">		x %= l;</span><br><span class="line">		qu qwq;</span><br><span class="line">		qwq.k = l, qwq.pos = x, qwq.q = i;</span><br><span class="line">		query.<span class="built_in">push_back</span>(qwq);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">sort</span>(<span class="built_in">all</span>(query)); </span><br><span class="line">	<span class="function">BIT <span class="title">bit</span><span class="params">(m)</span></span>;</span><br><span class="line">	<span class="comment">//动态维护当前已加入的数值集合，</span></span><br><span class="line">	<span class="comment">//并利用树状数组快速查询第 k 小的数</span></span><br><span class="line">	<span class="type">int</span> idx = <span class="number">0</span>; </span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; query.<span class="built_in">size</span>() ;i ++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> k= query[i].k, pos = query[i].pos, q = query[i].q;</span><br><span class="line">		<span class="keyword">while</span>(idx &lt; k)<span class="comment">//如果当前要查询的这个k及其前面的还没被插入树中那就循环直插入 </span></span><br><span class="line">		&#123;</span><br><span class="line">			bit.<span class="built_in">modify</span>(b[idx].second, <span class="number">1</span>);</span><br><span class="line">			idx ++;</span><br><span class="line">		&#125;</span><br><span class="line">		res[q] = bit.<span class="built_in">kth</span>(pos + <span class="number">1</span>) - <span class="number">1</span>;<span class="comment">//调用函数查找当前集合中第k小的 </span></span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ;i &lt; q ;i ++) cout &lt;&lt; res[i] + <span class="number">1</span> &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">	cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">	<span class="built_in">solve</span>(); </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://Mikian-QWQ.github.io">Mikan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://mikian-qwq.github.io/2026/03/16/ABC-round-449/">https://mikian-qwq.github.io/2026/03/16/ABC-round-449/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://Mikian-QWQ.github.io" target="_blank">MikanQWQ</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AtCoder/">AtCoder</a><a class="post-meta__tags" href="/tags/ABC/">ABC</a></div><div class="post-share"><div class="social-share" data-image="/img/114672736_p0.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://unpkg.com/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://unpkg.com/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/03/16/%E5%85%B8%E9%A2%98%E4%B9%8B%E6%9F%B1/" title="典题之柱"><img class="cover" src="/img/HWwL2KJWUAAvcsw.jpeg" onerror="onerror=null;src='/img/131135880_p0_master1200.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">典题之柱</div></div><div class="info-2"><div class="info-item-1">题目传送门 题目大意: 给出一个字符串并且给出一个矩阵A[i][j]表示可以相邻字符i + ‘a’和 j + ‘a’可以相邻，反之亦然。我们现在可以进行操作删掉字符串中的某种字符（在不违规的前提下），求出最少保留数。题目思路: 我们的每一种字符串删除状态都可以表示为二进制掩...</div></div></div></a><a class="pagination-related" href="/2026/03/16/DP%E4%B9%8B%E6%9C%80%E9%95%BF%E7%B3%BB%E5%88%97/" title="DP之最长系列"><img class="cover" src="/img/152069551_p0_master1200.jpg" onerror="onerror=null;src='/img/131135880_p0_master1200.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">DP之最长系列</div></div><div class="info-2"><div class="info-item-1">12345678910111213141516171819202122232425262728293031323334353637import java.util.Scanner;import static java.lang.Integer.max;class Main ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/06/27/ABC-round-464/" title="ABC round 464"><img class="cover" src="/img/44873217_p0_master1200.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-27</div><div class="info-item-2">ABC round 464</div></div><div class="info-2"><div class="info-item-1">A - Decisive Battle 题目思路：统计一下其中E的数量即可(另一个数量就是减一减) B - Crop 题目思路：四个方向修一下即可，标记一下删除的行和列 C - Plumage Palette 题目思路：对于每一个时间我们存储一下这时的颜色改变，之后遍历所有...</div></div></div></a><a class="pagination-related" href="/2026/08/02/ABC-round-469/" title="ABC round 469"><img class="cover" src="/img/133535742_p0_master1200.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">ABC round 469</div></div><div class="info-2"><div class="info-item-1">A - Train Car 题目思路：基础数学 B - Isolated Seats 题目思路：基础字符串操作 C - Cantrip 题目思路：双指针题目有点难调，wa了好几发QAQ首先发现这里从右往左看答案是单增的，所以显然我们可以直接用指针i扫一遍然后指针j在i的前面...</div></div></div></a><a class="pagination-related" href="/2026/07/27/ABC-round-468/" title="ABC round 468"><img class="cover" src="/img/131135880_p0_master1200.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-27</div><div class="info-item-2">ABC round 468</div></div><div class="info-2"><div class="info-item-1">A - Maximal Value 题目思路：遍历统计 B - Corridor Watch 题目思路：差分构造 C - Between P and Q 题目思路：暴搜观察到这里n &#x3D; 10复杂度O(n * (n!)) D - Pre-Palindrome 题目思...</div></div></div></a><a class="pagination-related" href="/2026/03/29/ABC-round-451/" title="ABC round 451"><img class="cover" src="/img/139032994_p0_master1200.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-29</div><div class="info-item-2">ABC round 451</div></div><div class="info-2"><div class="info-item-1">A - illegal 认识新单词：multiple（倍数）以下是代码： B - Personnel Change 思路：保存一下旧的和新的减一减即可以下是代码： C - Understory 思路：他有两种操作，一种要求加入一个数x，一种要求删除所有小于x的数字，那么就是...</div></div></div></a><a class="pagination-related" href="/2026/07/22/ABC-round-466/" title="ABC round 466"><img class="cover" src="/img/153193040_p0_master1200.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-22</div><div class="info-item-2">ABC round 466</div></div><div class="info-2"><div class="info-item-1">A - Compromise 题目思路：简单判断 B - Representative Balls 题目思路：直接扫一遍即可 C - Count Close Pairs 题目思路：滑动窗口当时没有读到On a number line, points 1, 2, …, N a...</div></div></div></a><a class="pagination-related" href="/2026/03/22/ABC-round-450/" title="ABC round 450"><img class="cover" src="/img/114672736_p0.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-22</div><div class="info-item-2">ABC round 450</div></div><div class="info-2"><div class="info-item-1">A-3,2,1,GO 字符串拼接 B-Split Ticketing 类似Floyd的一个直接边和间接边之间的权的检查（和cf1086 d2的那道D的easy版本挺像的，不过那道复杂一些） C-Puddles 要求找出所有的被黑色块包围的白色快（就是排除边界的嘛），直接bf...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/avatar.jpg'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Mikan</div><div class="author-info-description">大学生，写 C++，打算法竞赛。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">64</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">58</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Mikian-QWQ"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Mikian-QWQ" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:2254034781@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://codeforces.com/profile/Mikian" target="_blank" title="Codeforces"><i class="fas fa-code" style="color: #1f8acb;"></i></a><a class="social-icon" href="https://atcoder.jp/users/Mikian" target="_blank" title="AtCoder"><i class="fas fa-terminal" style="color: #222222;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎你来到这里，老大QWQ</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#A-%CF%80"><span class="toc-text">A - π</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#B-Deconstruct-Chocolate"><span class="toc-text">B - Deconstruct Chocolate</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#C-Comfortable-Distance"><span class="toc-text">C - Comfortable Distance</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#D-Make-Target-2"><span class="toc-text">D - Make Target 2</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#E-A-v"><span class="toc-text">E - A +&#x3D; v</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/06/%E5%9F%BA%E7%B1%B3%E9%A2%98%E5%8D%95%E6%89%93%E5%8D%A1ing/" title="基米题单打卡ing"><img src="/img/153120502_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/131135880_p0_master1200.jpg'" alt="基米题单打卡ing" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/06/%E5%9F%BA%E7%B1%B3%E9%A2%98%E5%8D%95%E6%89%93%E5%8D%A1ing/" title="基米题单打卡ing">基米题单打卡ing</a><time datetime="2026-12-06T05:59:00.000Z" title="发表于 2026-12-06 13:59:00">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/03/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-11-3-%E8%87%B3%E4%BB%8A/" title="刷题记录单2026.11.3~至今"><img src="/img/133646178_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/131135880_p0_master1200.jpg'" alt="刷题记录单2026.11.3~至今" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/03/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-11-3-%E8%87%B3%E4%BB%8A/" title="刷题记录单2026.11.3~至今">刷题记录单2026.11.3~至今</a><time datetime="2026-11-03T15:12:00.000Z" title="发表于 2026-11-03 23:12:00">2026-11-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/04/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-9-29-2026-11-2/" title="刷题记录单2026.9.29~2026.11.2"><img src="/img/ogimage.jpg" onerror="this.onerror=null;this.src='/img/131135880_p0_master1200.jpg'" alt="刷题记录单2026.9.29~2026.11.2" loading='lazy'/></a><div class="content"><a class="title" href="/2026/10/04/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-9-29-2026-11-2/" title="刷题记录单2026.9.29~2026.11.2">刷题记录单2026.9.29~2026.11.2</a><time datetime="2026-10-04T07:47:00.000Z" title="发表于 2026-10-04 15:47:00">2026-10-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/19/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-8-19-2026-9-28/" title="刷题记录单2026.8.19~2026.9.28"><img src="/img/139032994_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/131135880_p0_master1200.jpg'" alt="刷题记录单2026.8.19~2026.9.28" loading='lazy'/></a><div class="content"><a class="title" href="/2026/08/19/%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8D%952026-8-19-2026-9-28/" title="刷题记录单2026.8.19~2026.9.28">刷题记录单2026.8.19~2026.9.28</a><time datetime="2026-08-19T10:30:00.000Z" title="发表于 2026-08-19 18:30:00">2026-08-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/16/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B-round-157/" title="牛客周赛 round 157"><img src="/img/44873217_p0_master1200.jpg" onerror="this.onerror=null;this.src='/img/131135880_p0_master1200.jpg'" alt="牛客周赛 round 157" loading='lazy'/></a><div class="content"><a class="title" href="/2026/08/16/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B-round-157/" title="牛客周赛 round 157">牛客周赛 round 157</a><time datetime="2026-08-16T15:43:00.000Z" title="发表于 2026-08-16 23:43:00">2026-08-16</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Mikan</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://unpkg.com/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://unpkg.com/mathjax@4.1.3/tex-mml-chtml.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  if (window.pjax) loadMathjax()
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+  else loadMathjax()
+})()</script></div><script defer src="/js/skins/registry.js"></script><script defer src="/js/skins/sky.js"></script><script defer src="/js/skins/star.js"></script><script defer src="/js/skins/paper.js"></script><script defer src="/js/skins/rhine.js"></script><script defer src="/js/custom.js"></script><script src="https://unpkg.com/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章…" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

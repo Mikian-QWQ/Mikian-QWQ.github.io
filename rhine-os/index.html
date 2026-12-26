@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RHINE LAB // ARCHIVE OS — MikanQWQ</title>
+    <meta
+      name="description"
+      content="MikanQWQ · Rhine Lab Clinical Archive Terminal & Interactive 3D Specimen Blog System"
+    />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search).get('theme');
+          var t = p === 'dark' || p === 'light' ? p : localStorage.getItem('rhine_archive_v2_theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314171C'/%3E%3Cpath d='M16 32c0-7 6-12 12-12 6 0 10 12 16 12 6 0 12-5 12-12' fill='none' stroke='%2300E599' stroke-width='3'/%3E%3Cpath d='M16 32c0 7 6 12 12 12 6 0 10-12 16-12 6 0 12 5 12 12' fill='none' stroke='%23FF6B1A' stroke-width='3'/%3E%3Cpath d='M8 14h8M12 10v8M48 50h8' stroke='%23E6ECF2' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/rhine-os/assets/index-C_UtXnG1.js"></script>
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/motion-BLC9g6hk.js">
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/three-BOK6ClMN.js">
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/katex-uLN8M5ZI.js">
+    <link rel="stylesheet" crossorigin href="/rhine-os/assets/index-CV9pcEWo.css">
+  </head>
+  <body class="bg-[#E7E5E1] antialiased selection:bg-[#FF7B00]/20 selection:text-[#FF7B00]">
+    <div id="root"></div>
+  </body>
+</html>

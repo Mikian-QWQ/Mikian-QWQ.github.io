@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RHINE LAB // ARCHIVE OS — MikanQWQ</title>
+    <meta
+      name="description"
+      content="MikanQWQ · Rhine Lab Clinical Archive Terminal & Interactive 3D Specimen Blog System"
+    />
+    <style>
+      /* This first paint and the watchdog must work before any Vite asset arrives. */
+      html { --entry-paper: #E7E5E1; --entry-ink: #111214; --entry-y: 50vh; }
+      html[data-theme="dark"] { --entry-paper: #0B0B0C; --entry-ink: #F2F0EB; }
+      @supports (top: 50svh) { html { --entry-y: 50svh; } }
+      html, body { margin: 0; background-color: var(--rl-bg, var(--entry-paper)); }
+      html[data-ring-entry]::before, html[data-ring-entry]::after {
+        content: "";
+        position: fixed;
+        z-index: 2147483000;
+        pointer-events: none;
+      }
+      html[data-ring-entry]::before { inset: 0; background: var(--entry-paper); }
+      html[data-ring-entry]::after {
+        z-index: 2147483001;
+        left: 50vw;
+        top: var(--entry-y);
+        width: 94px;
+        height: 94px;
+        transform: translate(-50%, -50%);
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 94'%3E%3Ccircle cx='47' cy='47' r='46.25' fill='none' stroke='%23FF7B00' stroke-width='1.5'/%3E%3C/svg%3E") center / 94px 94px no-repeat;
+      }
+      html[data-ring-entry="opening"]::before { opacity: var(--entry-fade); }
+      @supports (background-image: radial-gradient(circle at 1px 1px, transparent 1px, black 2px)) {
+        html[data-ring-entry="opening"]::before {
+          opacity: 1;
+          background: radial-gradient(circle at 50vw var(--entry-y),
+            transparent var(--entry-r), var(--entry-paper) calc(var(--entry-r) + 1px));
+        }
+      }
+      html[data-ring-entry="opening"]::after { opacity: var(--entry-ring); }
+      html[data-ring-entry="fade"]::before, html[data-ring-entry="fade"]::after {
+        animation: entry-fade 180ms ease forwards;
+      }
+      @keyframes entry-fade { to { opacity: 0; } }
+      #entry-notice {
+        display: none;
+        position: fixed;
+        left: 50vw;
+        top: var(--entry-y);
+        transform: translate(-50%, -50%);
+        color: var(--entry-ink);
+        border-top: 1px solid #FF7B00;
+        padding: 16px 0;
+        font: 13px/2 monospace;
+        white-space: nowrap;
+      }
+      html[data-entry-notice] #entry-notice { display: block; }
+      #entry-notice a { color: inherit; margin-right: 16px; }
+      html[data-entry-notice="slow"] #entry-notice .failed,
+      html[data-entry-notice="failed"] #entry-notice .slow { display: none; }
+    </style>
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var params = new URLSearchParams(location.search);
+        try {
+          var p = params.get('theme');
+          var t = p === 'dark' || p === 'light' ? p : localStorage.getItem('rhine_archive_v2_theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+        var ring = params.get('via') === 'ring';
+        var dna = params.get('form') === 'dna' && !params.has('post') && !params.has('problem');
+        if (!ring && !dna) return;
+        var motion = matchMedia('(prefers-reduced-motion: reduce)');
+        var timer, frame, mounted = false;
+        var entry = {
+          state: 'waiting',
+          open: function () {
+            if (entry.state !== 'waiting') return false;
+            entry.state = 'opening';
+            clearTimeout(timer);
+            html.dataset.ringEntry = 'opening';
+            var start = performance.now();
+            var radius = Math.hypot(innerWidth, innerHeight) * 0.6 + 2;
+            function draw(now) {
+              var t = Math.max(0, (now - start) / 480);
+              if (t >= 1) return finish('success');
+              var eased = t * t * (3 - 2 * t);
+              html.style.setProperty('--entry-r', radius * eased + 'px');
+              html.style.setProperty('--entry-fade', 1 - eased);
+              html.style.setProperty('--entry-ring', Math.max(0, 1 - t * 4));
+              frame = requestAnimationFrame(draw);
+            }
+            timer = setTimeout(function () { finish('success'); }, 900);
+            draw(start);
+            return true;
+          },
+          finish: finish
+        };
+
+        // Only this exit releases the input lock, URL and cover, even without React.
+        function finish(reason) {
+          if (entry.state === 'done') return;
+          entry.state = 'done';
+          cancelAnimationFrame(frame);
+          if (mounted || reason !== 'reduced') clearTimeout(timer);
+          if (reason !== 'slow' && reason !== 'reduced') window.removeEventListener('error', moduleError, true);
+          window.removeEventListener('pagehide', leave);
+          motion.removeEventListener('change', onMotion);
+          var root = document.getElementById('root');
+          if (root) root.inert = false;
+          if (html.dataset.ringEntry && (reason === 'failed' || reason === 'slow')) {
+            html.dataset.ringEntry = 'fade';
+            setTimeout(function () { delete html.dataset.ringEntry; }, 180);
+          } else {
+            delete html.dataset.ringEntry;
+          }
+          html.style.removeProperty('--entry-r');
+          html.style.removeProperty('--entry-fade');
+          html.style.removeProperty('--entry-ring');
+          try {
+            var url = new URL(location.href);
+            url.searchParams.delete('via');
+            history.replaceState(history.state, '', url);
+          } catch (e) {}
+          if (entry.onFinish) entry.onFinish(reason);
+        }
+        function onMount() {
+          mounted = true;
+          delete html.dataset.entryNotice;
+          window.removeEventListener('error', moduleError, true);
+          if (entry.state === 'done') clearTimeout(timer);
+          else document.getElementById('root').inert = true;
+        }
+        // A retry, reduced motion or a WebGL fallback can load DNA without via.
+        // Keep load status independent of the animation, including errors after 6 s.
+        function loadIssue(reason) {
+          if (!mounted) html.dataset.entryNotice = reason;
+          if (reason === 'failed') {
+            clearTimeout(timer);
+            window.removeEventListener('error', moduleError, true);
+          }
+          finish(reason);
+        }
+        function moduleError(event) {
+          var script = event.target;
+          if (script instanceof HTMLScriptElement && script.type === 'module' && script.src) loadIssue('failed');
+        }
+        function leave() { finish('leave'); }
+        function onMotion() { if (motion.matches) finish('reduced'); }
+        if (ring && dna && !motion.matches) {
+          window.__RHINE_RING_ENTRY__ = entry;
+          html.dataset.ringEntry = 'waiting';
+          window.addEventListener('pagehide', leave);
+          motion.addEventListener('change', onMotion);
+        } else {
+          if (ring) finish('skip');
+          if (!dna) return;
+          entry.state = 'done';
+        }
+        window.addEventListener('rhine:mounted', onMount, { once: true });
+        window.addEventListener('error', moduleError, true);
+        timer = setTimeout(function () { loadIssue('slow'); }, 6000);
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314171C'/%3E%3Cpath d='M16 32c0-7 6-12 12-12 6 0 10 12 16 12 6 0 12-5 12-12' fill='none' stroke='%2300E599' stroke-width='3'/%3E%3Cpath d='M16 32c0 7 6 12 12 12 6 0 10-12 16-12 6 0 12 5 12 12' fill='none' stroke='%23FF6B1A' stroke-width='3'/%3E%3Cpath d='M8 14h8M12 10v8M48 50h8' stroke='%23E6ECF2' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/rhine-os/assets/index-DmdtGMLL.js"></script>
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/motion-PpOgXPPc.js">
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/katex-uLN8M5ZI.js">
+    <link rel="modulepreload" crossorigin href="/rhine-os/assets/three-Zg4KYwjP.js">
+  </head>
+  <body class="antialiased selection:bg-[#FF7B00]/20 selection:text-[#FF7B00]">
+    <div id="entry-notice" role="status">
+      <div class="slow">LOADING // 加载较慢，请稍候</div>
+      <div class="failed">OFFLINE // 加载失败</div>
+      <a class="failed" href="">重新加载</a>
+      <a href="/">返回博客</a>
+    </div>
+    <div id="root"></div>
+    <link rel="stylesheet" crossorigin href="/rhine-os/assets/index-Dbq2_qmj.css">
+  </body>
+</html>
